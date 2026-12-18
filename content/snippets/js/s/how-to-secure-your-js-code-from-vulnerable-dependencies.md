@@ -37,14 +37,12 @@ Avoid surprises from upstream updates by **locking your dependencies to known go
 npm ci
 ```
 
-It installs exactly what's specified in your **lockfile**, preventing unintentional upgrades. Be cautious with version specifiers like `^` or `~` which can allow automatic updates:
+It installs exactly what's specified in your **lockfile**, preventing unintentional upgrades. Be cautious with version specifiers like `^` or `~` which can allow automatic updates. Prefer pinning an exact version like `"4.18.2"` instead of `"^4.18.2"`:
 
 ```json title="package.json"
 {
   "dependencies": {
-    "express": "4.18.2" // Prefer this
-    // Instead of
-    "express": "^4.18.2"
+    "express": "4.18.2"
   }
 }
 ```
