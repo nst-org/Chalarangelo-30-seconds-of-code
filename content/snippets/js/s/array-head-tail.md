@@ -51,7 +51,7 @@ As you can see in this example, some additional handling can be added to check i
 For the tail of an array, we need to return all elements except for the first one. `Array.prototype.slice()` is great for this, as you can specify a starting index of `1` to get all elements except for the first one.
 
 ```js
-const tail = arr => (arr && arr.length > 1 ? arr.slice(1) : []);
+const tail = arr => (arr && arr.length > 1 ? Array.prototype.slice.call(arr, 1) : []);
 
 tail([1, 2, 3]); // [2, 3]
 tail([1]); // []
