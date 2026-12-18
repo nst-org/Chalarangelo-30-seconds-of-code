@@ -24,6 +24,10 @@ class Observable extends EventTarget {
   constructor() {
     super();
     return new Proxy(this, {
+      get: (target, property) => {
+        const value = Reflect.get(target, property, target);
+        return typeof value === 'function' ? value.bind(target) : value;
+      },
       set: (target, property, value) => {
         target[property] = value;
         this.dispatchEvent(new CustomEvent(property, { detail: value }));
