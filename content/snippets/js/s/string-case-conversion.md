@@ -17,6 +17,8 @@ Before we can convert a string to a different case, we need to be able to identi
 
 ```js
 const r = /[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g;
+
+'parseHTMLString2_now'.match(r); // ['parse', 'HTML', 'String2', 'now']
 ```
 
 This looks intimidating even to me, not gonna lie. Let's break it down into its constituent parts:
