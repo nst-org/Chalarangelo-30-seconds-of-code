@@ -66,6 +66,10 @@ Its implementation uses the `useState()` hook to create a state variable that ho
 
 Finally, using the `useEffect()` hook and `EventTarget.addEventListener()`, it handles the `'keydown'` and `'keyup'` events, and uses `EventTarget.removeEventListener()` to perform cleanup after the component is unmounted.
 
+> [!NOTE]
+>
+> `targetKey` is compared with `===`, so the check is **case-sensitive**. `useKeyPress('w')` only reacts to the plain `w` key; pressing `Shift+w` reports `'W'` and will not match.
+
 ```jsx
 const useKeyPress = targetKey => {
   const [keyPressed, setKeyPressed] = React.useState(false);
