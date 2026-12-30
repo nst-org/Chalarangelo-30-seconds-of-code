@@ -70,6 +70,9 @@ const step4 = new RegExp(
  * Stems a string:
  * - Return as-is if under 3 characters long
  * - Use porter stemmer otherwise
+ *
+ * @example
+ * stem('running'); // 'run'
  */
 export const stem = str => {
   // Exit early
