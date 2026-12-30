@@ -9,7 +9,7 @@ listed: true
 dateModified: 2024-02-01
 ---
 
-JavaScript provides a couple of ways to format numeric values to a given precision. Namely, you can use `Number.prototype.toFixed()` and `Number.prototype.toPrecision()` to similar effect. However, neither of them deals with trailing zeros in the decimal part. Here's a few ways you can remove them.
+JavaScript provides a couple of ways to format numeric values to a given precision. Namely, you can use `Number.prototype.toFixed()` and `Number.prototype.toPrecision()` to similar effect. However, they preserve trailing zeros in the formatted decimal output, so they do not remove them automatically. Here's a few ways you can remove them.
 
 ## Regular expression
 
